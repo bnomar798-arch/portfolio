@@ -1,706 +1,241 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Omar B. — Web Developer & Spreadsheet Automation Specialist</title>
-<meta name="description" content="I build fast landing pages, multi-page websites, and custom Google Sheets dashboards for small businesses. Hand-coded, responsive, no bloat.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root {
-  /* Dark Luxury Palette — coordinated & cohesive */
-  --bg: #0a0a0f;
-  --bg-alt: #0f0f1a;
-  --bg-card: #15152a;
-  --text: #faf8f5;
-  --text-muted: #a8a29e;
-  --accent: #b8860b;
-  --accent-light: #d4a574;
-  --accent-glow: rgba(184,134,11,0.15);
-  --success: #22c55e;
-  --error: #ef4444;
-  --glass: rgba(21,21,42,0.7);
-  --glass-border: rgba(212,165,116,0.12);
-  --radius: 16px;
-  --max-w: 1200px;
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.5;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration: none; }
-img { max-width: 100%; display: block; }
-
-/* Grain overlay */
-body::before {
-  content: '';
-  position: fixed; inset: 0;
-  pointer-events: none; z-index: 9999;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-}
-
-.container { max-width: var(--max-w); margin: 0 auto; padding: 0 40px; }
-
-/* Nav */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  padding: 20px 0;
-  background: rgba(10,10,15,0.85);
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--glass-border);
-}
-nav .container { display: flex; align-items: center; justify-content: space-between; }
-.nav-logo { font-weight: 800; font-size: 18px; letter-spacing: -0.01em; }
-.nav-logo span { color: var(--accent); }
-.nav-links { display: flex; gap: 40px; align-items: center; }
-.nav-links a { font-size: 13px; font-weight: 500; color: var(--text-muted); transition: color 0.2s; letter-spacing: 0.05em; text-transform: uppercase; }
-.nav-links a:hover { color: var(--text); }
-.nav-cta {
-  padding: 10px 24px; background: var(--accent); color: var(--bg);
-  border-radius: 100px; font-weight: 600; font-size: 13px; transition: all 0.2s;
-}
-.nav-cta:hover { background: var(--accent-light); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(184,134,11,0.3); }
-
-/* Hero */
-.hero {
-  min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
-  padding: 120px 0 80px; position: relative; overflow: hidden;
-}
-#hero-canvas { position: absolute; top: 0; right: -10%; width: 60%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.5; }
-.hero-content { position: relative; z-index: 1; max-width: 700px; }
-.hero-label {
-  font-size: 13px; font-weight: 500; color: var(--accent);
-  letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 32px;
-  display: flex; align-items: center; gap: 12px;
-}
-.hero-label::before { content: ''; width: 40px; height: 1px; background: var(--accent); }
-.hero h1 {
-  font-size: clamp(48px, 8vw, 100px); font-weight: 900; line-height: 0.95;
-  letter-spacing: -0.04em; margin-bottom: 40px;
-}
-.hero h1 .accent { color: var(--accent); }
-.hero-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 60px; flex-wrap: wrap; gap: 32px; }
-.hero-desc { font-size: 17px; color: var(--text-muted); max-width: 480px; line-height: 1.7; }
-.hero-cta { display: flex; gap: 16px; align-items: center; }
-.hero-cta a {
-  font-size: 14px; font-weight: 600; color: var(--text);
-  display: flex; align-items: center; gap: 8px;
-  border-bottom: 1.5px solid var(--text); padding-bottom: 2px; transition: all 0.2s;
-}
-.hero-cta a:hover { color: var(--accent); border-color: var(--accent); gap: 12px; }
-.hero-scroll {
-  position: absolute; bottom: 40px; right: 40px;
-  font-size: 12px; color: var(--text-muted); letter-spacing: 0.1em;
-  text-transform: uppercase; writing-mode: vertical-rl;
-  animation: bounce 2s infinite;
-}
-@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
-
-/* Section */
-section { padding: 120px 0; }
-.section-header { margin-bottom: 72px; }
-.section-label {
-  font-size: 12px; font-weight: 600; color: var(--accent);
-  text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 20px;
-  display: flex; align-items: center; gap: 12px;
-}
-.section-label::before { content: ''; width: 32px; height: 1px; background: var(--accent); }
-.section-title {
-  font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.05;
-  letter-spacing: -0.03em; margin-bottom: 20px; max-width: 700px;
-}
-.section-desc { font-size: 17px; color: var(--text-muted); max-width: 560px; line-height: 1.7; }
-
-/* Projects */
-.projects { background: var(--bg-alt); }
-.project { padding: 100px 0; border-top: 1px solid rgba(255,255,255,0.06); }
-.project:first-child { border-top: none; }
-.project-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-.project:nth-child(even) .project-inner { direction: rtl; }
-.project:nth-child(even) .project-inner > * { direction: ltr; }
-.project-num { font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.2em; margin-bottom: 20px; font-family: 'Fira Code', monospace; }
-.project-title { font-size: clamp(28px, 4vw, 48px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 16px; }
-.project-desc { font-size: 16px; color: var(--text-muted); line-height: 1.7; margin-bottom: 24px; max-width: 440px; }
-.project-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
-.project-tag {
-  font-size: 11px; padding: 5px 12px;
-  background: rgba(184,134,11,0.08); border: 1px solid rgba(184,134,11,0.2);
-  border-radius: 100px; color: var(--accent-light); font-family: 'Fira Code', monospace; font-weight: 500;
-  transition: all 0.2s;
-}
-.project-tag:hover { border-color: var(--accent); color: var(--accent); }
-.project-links { display: flex; gap: 24px; align-items: center; }
-.project-link {
-  font-size: 14px; font-weight: 600; color: var(--text);
-  display: flex; align-items: center; gap: 6px;
-  border-bottom: 1.5px solid var(--text); padding-bottom: 2px; transition: all 0.2s;
-}
-.project-link:hover { color: var(--accent); border-color: var(--accent); gap: 10px; }
-.project-link.secondary { border-color: transparent; color: var(--text-muted); }
-.project-link.secondary:hover { color: var(--accent); }
-
-.project-visual {
-  position: relative; border-radius: 20px; overflow: hidden;
-  background: var(--bg-card); box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-  aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
-  transform-style: preserve-3d; perspective: 1000px;
-  transition: transform 0.1s ease-out, box-shadow 0.4s ease;
-  will-change: transform;
-  border: 1px solid var(--glass-border);
-}
-.project:hover .project-visual { box-shadow: 0 30px 80px rgba(184,134,11,0.15); }
-
-/* About */
-.about { padding: 120px 0; border-top: 1px solid rgba(255,255,255,0.06); }
-.about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
-.about-left h2 { font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 24px; }
-.about-left p { font-size: 17px; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; }
-.about-right { display: flex; flex-direction: column; gap: 32px; }
-.about-stat { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; }
-.about-stat-num { font-size: 36px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
-.about-stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
-
-/* Contact */
-.contact { padding: 120px 0; border-top: 1px solid rgba(255,255,255,0.06); }
-.contact h2 { font-size: clamp(36px, 6vw, 72px); font-weight: 900; line-height: 1.0; letter-spacing: -0.04em; margin-bottom: 24px; }
-.contact h2 .accent { color: var(--accent); }
-.contact p { font-size: 17px; color: var(--text-muted); max-width: 480px; margin-bottom: 40px; line-height: 1.7; }
-.contact-links { display: flex; gap: 32px; flex-wrap: wrap; }
-.contact-links a {
-  font-size: 14px; font-weight: 600; color: var(--text);
-  display: flex; align-items: center; gap: 8px;
-  border-bottom: 1.5px solid var(--text); padding-bottom: 2px; transition: all 0.2s;
-}
-.contact-links a:hover { color: var(--accent); border-color: var(--accent); gap: 12px; }
-
-/* Footer */
-footer { padding: 60px 0 40px; border-top: 1px solid rgba(255,255,255,0.06); }
-.footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
-.footer-links { display: flex; gap: 32px; }
-.footer-links a { font-size: 13px; color: var(--text-muted); transition: color 0.2s; }
-.footer-links a:hover { color: var(--accent); }
-.footer-copy { font-size: 13px; color: var(--text-muted); }
-.footer-music { font-size: 11px; color: var(--text-muted); margin-top: 8px; opacity: 0.5; }
-
-/* Reveal */
-.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-
-/* Responsive */
-@media (max-width: 900px) {
-  .project-inner { grid-template-columns: 1fr; gap: 40px; }
-  .project:nth-child(even) .project-inner { direction: ltr; }
-  .about-inner { grid-template-columns: 1fr; gap: 40px; }
-  .container { padding: 0 24px; }
-  #hero-canvas { width: 100%; opacity: 0.3; }
-}
-@media (max-width: 600px) {
-  .nav-links { display: none; }
-  .hero h1 { font-size: 40px; }
-  section { padding: 80px 0; }
-  .footer-inner { flex-direction: column; text-align: center; }
-  .footer-links { justify-content: center; }
-}
-.mobile-menu-btn { display: none; background: none; border: none; color: var(--text); font-size: 24px; cursor: pointer; }
-@media (max-width: 600px) { .mobile-menu-btn { display: block; } }
-
-/* Scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omar B. — Web Developer & Spreadsheet Automation</title>
+  <meta name="description" content="Omar Benlaouer — hand-coded responsive websites, Chrome extensions and Excel/Google Sheets dashboards." />
+  <link rel="preconnect" href="https://db.onlinewebfonts.com" />
+  <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium" />
+  <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/1aa3377e489837a26d019bba501e779d?family=HelveticaNowDisplayW01-Rg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
+      --font-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Arial, sans-serif;
+    }
+    body {
+      font-family: var(--font-body);
+      background: #fff;
+      color: #000;
+    }
+    .logo-font { font-family: var(--font-heading); }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    .cursor-blink { animation: blink 1s step-end infinite; }
+    .pill-reveal { opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .4s ease; }
+    .pill-reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .bar-top { transform: translateY(0) rotate(0deg); }
+    .bar-mid { opacity: 1; }
+    .bar-bot { transform: translateY(0) rotate(0deg); }
+    .menu-open .bar-top { transform: translateY(7px) rotate(45deg); }
+    .menu-open .bar-mid { opacity: 0; }
+    .menu-open .bar-bot { transform: translateY(-7px) rotate(-45deg); }
+    html { scroll-behavior: smooth; }
+  </style>
 </head>
-<body>
+<body class="antialiased">
 
-<!-- Nav -->
-<nav>
-  <div class="container">
-    <a href="#" class="nav-logo">Omar<span>.</span></a>
-    <div class="nav-links">
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a href="https://www.fiverr.com/omarbn570" target="_blank">Fiverr</a>
-    </div>
-    <button class="mobile-menu-btn" onclick="const n=document.querySelector('.nav-links');n.style.display=n.style.display==='flex'?'none':'flex'">☰</button>
+  <!-- MOUSE-SCRUB BACKGROUND VIDEO -->
+  <video id="hero-video" class="fixed inset-0 z-0 w-full h-full object-cover object-[70%_center]" muted playsinline preload="auto" src="Make_avatar_move_head_870626e1.mp4"></video>
+
+  <!-- MOBILE OVERLAY -->
+  <div id="mobile-overlay" class="hidden md:hidden fixed inset-0 z-[9] bg-white/95 backdrop-blur-sm flex-col justify-center items-start px-8 gap-8" style="opacity:0; pointer-events:none;">
+    <a href="#work" class="text-[32px] font-medium">Work</a>
+    <a href="#services" class="text-[32px] font-medium">Services</a>
+    <a href="#gigs" class="text-[32px] font-medium">Gigs</a>
+    <a href="#shop" class="text-[32px] font-medium">Shop</a>
+    <a href="mailto:bnomar798@gmail.com" class="text-[32px] font-medium underline underline-offset-4">Get in touch</a>
   </div>
-</nav>
 
-<!-- Hero with 3D Canvas -->
-<section class="hero">
-  <canvas id="hero-canvas"></canvas>
-  <div class="container" style="position:relative;z-index:1">
-    <div class="hero-label">Web Developer & Spreadsheet Specialist</div>
-    <h1>I build <span class="accent">fast websites</span> and clean dashboards that help small businesses grow.</h1>
-    <div class="hero-bottom">
-      <p class="hero-desc">Hand-coded landing pages, multi-page sites, and custom Google Sheets dashboards. No bloat, no monthly fees, no lock-in. You own the code.</p>
-      <div class="hero-cta">
-        <a href="#projects">View Work ↓</a>
-        <a href="#contact">Let's Talk →</a>
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 w-full z-10 flex items-center justify-between px-5 sm:px-8 py-4 sm:py-5">
+    <a href="#top" class="flex flex-row items-center gap-3">
+      <span class="logo-font text-[21px] sm:text-[26px] tracking-tight black select-none">Omar B.®</span>
+      <span class="text-[25px] sm:text-[30px] black select-none" style="letter-spacing:-0.02em;">✳︎</span>
+    </a>
+
+    <nav class="hidden md:flex flex-row items-center text-[23px] black gap-1">
+      <a href="#work" class="hover:opacity-60 transition-opacity">Work</a><span>, </span>
+      <a href="#services" class="hover:opacity-60 transition-opacity">Services</a><span>, </span>
+      <a href="#gigs" class="hover:opacity-60 transition-opacity">Gigs</a><span>, </span>
+      <a href="#shop" class="hover:opacity-60 transition-opacity">Shop</a>
+    </nav>
+
+    <a href="mailto:bnomar798@gmail.com" class="hidden md:block text-[23px] black underline underline-offset-2 hover:opacity-60 transition-opacity">Get in touch</a>
+
+    <button id="menu-toggle" aria-label="Toggle menu" class="md:hidden flex flex-col gap-[5px] p-2" type="button">
+      <span class="bar-top w-6 h-[2px] bg-black block transition-all duration-300"></span>
+      <span class="bar-mid w-6 h-[2px] bg-black block transition-all duration-300"></span>
+      <span class="bar-bot w-6 h-[2px] bg-black block transition-all duration-300"></span>
+    </button>
+  </header>
+
+  <!-- HERO -->
+  <main id="top" class="relative z-[1] h-screen flex flex-col justify-end md:justify-center pb-12 md:pb-0 px-5 sm:px-8 md:px-10 overflow-hidden">
+    <div class="max-w-xl relative z-10">
+      <div class="pointer-events-none select-none mb-5 sm:mb-6" style="font-size:clamp(18px,4vw,26px); line-height:1.3; font-weight:400; color:#000; filter:blur(4px);">
+        Hey there, meet Omar,<br />
+        Mainframe's Adaptive Response Interface Agent
+      </div>
+
+      <p id="typewriter" class="black mb-5 sm:mb-6" style="font-size:clamp(18px,4vw,26px); line-height:1.35; font-weight:400; min-height:54px;"></p>
+
+      <div id="pills" class="pill-reveal flex flex-wrap gap-y-1">
+        <a href="#gigs" class="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-200">Build me a site</a>
+        <a href="https://www.fiverr.com/omarbn570" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-200">See my gigs</a>
+        <a href="mailto:bnomar798@gmail.com" class="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-200">Say hello</a>
+        <a href="#work" class="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-200">Browse the work</a>
+        <button id="copy-email" type="button" class="inline-flex items-center justify-center gap-2 sm:gap-3 text-white bg-transparent border border-white rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-white hover:text-black transition-colors duration-200">
+          <span>Reach me: <span class="underline underline-offset-1">bnomar798@gmail.com</span></span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
       </div>
     </div>
-  </div>
-  <div class="hero-scroll">Scroll</div>
-</section>
+  </main>
 
-<!-- Projects -->
-<section id="projects" class="projects">
-  <div class="container" style="padding-bottom:40px">
-    <div class="section-header reveal">
-      <div class="section-label">Selected Work</div>
-      <h2 class="section-title">Projects.</h2>
+  <!-- WORK / SERVICES -->
+  <section id="work" class="relative z-[2] bg-white px-5 sm:px-8 md:px-10 py-20">
+    <h2 class="logo-font text-3xl sm:text-5xl tracking-tight mb-10">Selected work.</h2>
+    <div class="grid sm:grid-cols-2 gap-5 max-w-4xl">
+      <a href="https://www.fiverr.com/omarbn570/build-a-responsive-landing-page-in-html-css-and-javascript" target="_blank" rel="noopener" class="group border border-black/10 rounded-2xl p-6 hover:bg-black hover:text-white transition-colors duration-200">
+        <p class="text-sm opacity-60 mb-2">01 — Web</p>
+        <h3 class="text-2xl mb-2">Responsive landing pages</h3>
+        <p class="text-sm opacity-70">Hand-coded HTML/CSS/JS. Fast, mobile-first, no page builders. From $80.</p>
+      </a>
+      <a href="https://www.fiverr.com/omarbn570/build-a-multipage-static-website-in-html-css-and-javascript" target="_blank" rel="noopener" class="group border border-black/10 rounded-2xl p-6 hover:bg-black hover:text-white transition-colors duration-200">
+        <p class="text-sm opacity-60 mb-2">02 — Web</p>
+        <h3 class="text-2xl mb-2">Multi-page static sites</h3>
+        <p class="text-sm opacity-70">3 to 8 pages, clean structure, source files included. From $80.</p>
+      </a>
+      <a id="services" href="https://www.fiverr.com/omarbn570/fix-your-excel-or-google-sheets-formula-error-or-broken-file-fast" target="_blank" rel="noopener" class="group border border-black/10 rounded-2xl p-6 hover:bg-black hover:text-white transition-colors duration-200">
+        <p class="text-sm opacity-60 mb-2">03 — Data</p>
+        <h3 class="text-2xl mb-2">Excel / Sheets fixes</h3>
+        <p class="text-sm opacity-70">Broken formulas repaired fast. Same-day delivery. From $15.</p>
+      </a>
+      <a href="https://payhip.com/b/1La8A" target="_blank" rel="noopener" class="group border border-black/10 rounded-2xl p-6 hover:bg-black hover:text-white transition-colors duration-200">
+        <p class="text-sm opacity-60 mb-2">04 — Data</p>
+        <h3 class="text-2xl mb-2">KPI dashboards</h3>
+        <p class="text-sm opacity-70">Google Sheets templates and custom dashboards. Template $9.</p>
+      </a>
     </div>
-  </div>
+  </section>
 
-  <!-- Project 1: Landing Page (3D Mockup) -->
-  <div class="project">
-    <div class="container">
-      <div class="project-inner">
-        <div class="project-info reveal">
-          <div class="project-num">01</div>
-          <h3 class="project-title">Responsive Landing Page</h3>
-          <p class="project-desc">A fast, modern landing page for a fitness studio. Mobile-first, smooth animations, contact form, SEO-ready. Load time: 0.8s.</p>
-          <div class="project-tags">
-            <span class="project-tag">HTML</span>
-            <span class="project-tag">CSS</span>
-            <span class="project-tag">JavaScript</span>
-          </div>
-          <div class="project-links">
-            <a href="#" class="project-link">Live Demo →</a>
-            <a href="#" class="project-link secondary">View Code →</a>
-          </div>
-        </div>
-        <div class="project-visual reveal" data-tilt style="background:linear-gradient(135deg,#0f0f1a,#1a1a2e);perspective:1000px">
-          <div style="width:90%;height:85%;background:#15152a;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.4),0 0 0 1px rgba(184,134,11,0.15);transform:rotateY(-3deg) rotateX(1deg);transform-style:preserve-3d;overflow:hidden;padding:0;display:flex;flex-direction:column">
-            <!-- Browser bar -->
-            <div style="height:28px;background:#0f0f1a;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid rgba(255,255,255,0.06)">
-              <div style="width:8px;height:8px;border-radius:50%;background:#ff5f57"></div>
-              <div style="width:8px;height:8px;border-radius:50%;background:#febc2e"></div>
-              <div style="width:8px;height:8px;border-radius:50%;background:#28c840"></div>
-              <div style="flex:1;margin-left:8px;height:16px;background:#1a1a2e;border-radius:4px;display:flex;align-items:center;padding:0 8px">
-                <div style="font-size:8px;color:#6b6560;font-family:monospace">yourdomain.com</div>
-              </div>
-            </div>
-            <!-- Hero section (dark) -->
-            <div style="flex:1;background:linear-gradient(135deg,#0a0a0f,#15152a);padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden">
-              <div style="position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,rgba(184,134,11,0.15) 0%,transparent 50%),radial-gradient(circle at 70% 60%,rgba(212,165,116,0.1) 0%,transparent 50%);pointer-events:none"></div>
-              <div style="position:relative;z-index:1">
-                <div style="font-size:9px;color:#b8860b;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px;font-weight:600">Welcome to</div>
-                <div style="font-size:22px;font-weight:900;color:#faf8f5;line-height:1.1;margin-bottom:8px;letter-spacing:-0.02em">Transform Your<br>Business Today</div>
-                <div style="font-size:10px;color:#a8a29e;margin-bottom:12px;max-width:280px">Fast, modern landing page that converts visitors into customers</div>
-                <div style="display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:#b8860b;color:#0a0a0f;border-radius:100px;font-size:10px;font-weight:600;box-shadow:0 4px 15px rgba(184,134,11,0.3)">Get Started →</div>
-              </div>
-            </div>
-            <!-- Features section -->
-            <div style="background:#15152a;padding:12px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
-              <div style="text-align:center;padding:8px">
-                <div style="font-size:16px;margin-bottom:4px">⚡</div>
-                <div style="font-size:9px;font-weight:700;color:#faf8f5;margin-bottom:2px">Lightning Fast</div>
-                <div style="font-size:7px;color:#6b6560">0.8s load time</div>
-              </div>
-              <div style="text-align:center;padding:8px">
-                <div style="font-size:16px;margin-bottom:4px">📱</div>
-                <div style="font-size:9px;font-weight:700;color:#faf8f5;margin-bottom:2px">Mobile First</div>
-                <div style="font-size:7px;color:#6b6560">Perfect on all devices</div>
-              </div>
-              <div style="text-align:center;padding:8px">
-                <div style="font-size:16px;margin-bottom:4px">🔍</div>
-                <div style="font-size:9px;font-weight:700;color:#faf8f5;margin-bottom:2px">SEO Ready</div>
-                <div style="font-size:7px;color:#6b6560">Optimized for search</div>
-              </div>
-            </div>
-            <!-- Footer bar -->
-            <div style="background:#0f0f1a;padding:6px 16px;display:flex;justify-content:space-between;align-items:center;font-size:8px;color:#6b6560;border-top:1px solid rgba(255,255,255,0.04)">
-              <span>© 2026 Your Brand</span>
-              <span style="display:flex;gap:8px"><span>Privacy</span><span>Terms</span><span>Contact</span></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <section id="gigs" class="relative z-[2] bg-black text-white px-5 sm:px-8 md:px-10 py-16">
+    <h2 class="logo-font text-3xl sm:text-5xl tracking-tight mb-6">Four services. One standard.</h2>
+    <p class="max-w-xl opacity-70 mb-8">I hand-code every project, deliver the source files, and keep revisions short. No bloat, no monthly fees.</p>
+    <a href="https://www.fiverr.com/omarbn570" target="_blank" rel="noopener" class="inline-flex items-center rounded-full bg-white text-black px-5 py-2 text-sm hover:opacity-70 transition-opacity">Open Fiverr profile ↗</a>
+  </section>
 
-  <!-- Project 2: Multi-Page Site -->
-  <div class="project">
-    <div class="container">
-      <div class="project-inner">
-        <div class="project-info reveal">
-          <div class="project-num">02</div>
-          <h3 class="project-title">Multi-Page Business Site</h3>
-          <p class="project-desc">A 5-page static website for a consulting agency. Home, About, Services, Portfolio, Contact. Clean navigation, responsive, SEO-ready.</p>
-          <div class="project-tags">
-            <span class="project-tag">HTML</span>
-            <span class="project-tag">CSS</span>
-            <span class="project-tag">JavaScript</span>
-          </div>
-          <div class="project-links">
-            <a href="#" class="project-link">Live Demo →</a>
-            <a href="#" class="project-link secondary">View Code →</a>
-          </div>
-        </div>
-        <div class="project-visual reveal" data-tilt style="background:linear-gradient(135deg,#0f0f1a,#1a1a2e);perspective:1000px">
-          <div style="width:90%;height:85%;background:#15152a;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.4),0 0 0 1px rgba(184,134,11,0.15);transform:rotateY(3deg) rotateX(1deg);transform-style:preserve-3d;overflow:hidden;padding:0;display:flex;flex-direction:column">
-            <!-- Browser bar -->
-            <div style="height:28px;background:#0f0f1a;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid rgba(255,255,255,0.06)">
-              <div style="width:8px;height:8px;border-radius:50%;background:#ff5f57"></div>
-              <div style="width:8px;height:8px;border-radius:50%;background:#febc2e"></div>
-              <div style="width:8px;height:8px;border-radius:50%;background:#28c840"></div>
-              <div style="flex:1;margin-left:8px;height:16px;background:#1a1a2e;border-radius:4px;display:flex;align-items:center;padding:0 8px">
-                <div style="font-size:8px;color:#6b6560;font-family:monospace">yourbusiness.com</div>
-              </div>
-            </div>
-            <!-- Navigation -->
-            <div style="height:32px;background:#15152a;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(255,255,255,0.06)">
-              <div style="font-size:10px;font-weight:800;color:#faf8f5;letter-spacing:-0.01em">YourBrand</div>
-              <div style="display:flex;gap:12px;font-size:9px;color:#6b6560">
-                <span style="color:#b8860b;font-weight:600">Home</span>
-                <span>About</span>
-                <span>Services</span>
-                <span>Portfolio</span>
-                <span>Contact</span>
-              </div>
-              <div style="padding:4px 10px;background:#b8860b;color:#0a0a0f;border-radius:100px;font-size:8px;font-weight:600">Get Quote</div>
-            </div>
-            <!-- Page content (3-column layout showing 3 pages) -->
-            <div style="flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(255,255,255,0.03)">
-              <!-- Home page -->
-              <div style="background:#15152a;padding:10px;display:flex;flex-direction:column;gap:6px">
-                <div style="font-size:8px;font-weight:700;color:#b8860b;letter-spacing:0.1em;text-transform:uppercase">Home</div>
-                <div style="height:6px;background:#faf8f5;border-radius:3px;width:80%;opacity:0.8"></div>
-                <div style="height:4px;background:#6b6560;border-radius:2px;width:60%;opacity:0.5"></div>
-                <div style="height:20px;background:linear-gradient(135deg,#b8860b,#d4a574);border-radius:4px;margin-top:4px;opacity:0.8"></div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px">
-                  <div style="height:24px;background:#0f0f1a;border-radius:4px;border:1px solid rgba(255,255,255,0.06)"></div>
-                  <div style="height:24px;background:#0f0f1a;border-radius:4px;border:1px solid rgba(255,255,255,0.06)"></div>
-                </div>
-                <div style="height:4px;background:#6b6560;border-radius:2px;width:90%;opacity:0.3;margin-top:4px"></div>
-              </div>
-              <!-- About page -->
-              <div style="background:#15152a;padding:10px;display:flex;flex-direction:column;gap:6px">
-                <div style="font-size:8px;font-weight:700;color:#b8860b;letter-spacing:0.1em;text-transform:uppercase">About</div>
-                <div style="height:6px;background:#faf8f5;border-radius:3px;width:70%;opacity:0.8"></div>
-                <div style="height:4px;background:#6b6560;border-radius:2px;width:90%;opacity:0.5"></div>
-                <div style="height:4px;background:#6b6560;border-radius:2px;width:80%;opacity:0.5"></div>
-                <div style="display:flex;gap:4px;margin-top:6px">
-                  <div style="width:24px;height:24px;border-radius:50%;background:#0f0f1a;border:1px solid rgba(255,255,255,0.08)"></div>
-                  <div style="width:24px;height:24px;border-radius:50%;background:#0f0f1a;border:1px solid rgba(255,255,255,0.08)"></div>
-                  <div style="width:24px;height:24px;border-radius:50%;background:#0f0f1a;border:1px solid rgba(255,255,255,0.08)"></div>
-                </div>
-                <div style="height:4px;background:#6b6560;border-radius:2px;width:75%;opacity:0.3;margin-top:4px"></div>
-              </div>
-              <!-- Services page -->
-              <div style="background:#15152a;padding:10px;display:flex;flex-direction:column;gap:6px">
-                <div style="font-size:8px;font-weight:700;color:#b8860b;letter-spacing:0.1em;text-transform:uppercase">Services</div>
-                <div style="display:grid;grid-template-columns:1fr;gap:4px;margin-top:2px">
-                  <div style="height:20px;background:#0f0f1a;border-radius:4px;border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;padding:0 6px">
-                    <div style="width:8px;height:8px;border-radius:50%;background:#b8860b;margin-right:4px;opacity:0.6"></div>
-                    <div style="height:4px;background:#6b6560;border-radius:2px;width:60%;opacity:0.5"></div>
-                  </div>
-                  <div style="height:20px;background:#0f0f1a;border-radius:4px;border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;padding:0 6px">
-                    <div style="width:8px;height:8px;border-radius:50%;background:#b8860b;margin-right:4px;opacity:0.6"></div>
-                    <div style="height:4px;background:#6b6560;border-radius:2px;width:50%;opacity:0.5"></div>
-                  </div>
-                  <div style="height:20px;background:#0f0f1a;border-radius:4px;border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;padding:0 6px">
-                    <div style="width:8px;height:8px;border-radius:50%;background:#b8860b;margin-right:4px;opacity:0.6"></div>
-                    <div style="height:4px;background:#6b6560;border-radius:2px;width:70%;opacity:0.5"></div>
-                  </div>
-                </div>
-                <div style="height:4px;background:#6b6560;border-radius:2px;width:85%;opacity:0.3;margin-top:4px"></div>
-              </div>
-            </div>
-            <!-- Footer bar -->
-            <div style="background:#0f0f1a;padding:6px 16px;display:flex;justify-content:space-between;align-items:center;font-size:8px;color:#6b6560;border-top:1px solid rgba(255,255,255,0.04)">
-              <span>© 2026 YourBrand</span>
-              <span style="display:flex;gap:8px"><span>Privacy</span><span>Terms</span><span>Contact</span></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <section id="shop" class="relative z-[2] bg-white px-5 sm:px-8 md:px-10 py-16">
+    <h2 class="logo-font text-3xl sm:text-5xl tracking-tight mb-6">Shop.</h2>
+    <p class="max-w-xl opacity-70 mb-8">Ready-made template: Google Sheets KPI dashboard with automatic profit, margin and status formulas.</p>
+    <a href="https://payhip.com/b/1La8A" target="_blank" rel="noopener" class="inline-flex items-center rounded-full bg-black text-white px-5 py-2 text-sm hover:opacity-70 transition-opacity">Get the $9 template ↗</a>
+  </section>
 
-  <!-- Project 3: Dashboard -->
-  <div class="project">
-    <div class="container">
-      <div class="project-inner">
-        <div class="project-info reveal">
-          <div class="project-num">03</div>
-          <h3 class="project-title">Sales Dashboard</h3>
-          <p class="project-desc">A custom Google Sheets dashboard with 4 KPI cards, bar chart, pie chart, and auto-refresh. Built for a small e-commerce business.</p>
-          <div class="project-tags">
-            <span class="project-tag">Google Sheets</span>
-            <span class="project-tag">Dashboard</span>
-            <span class="project-tag">KPIs</span>
-          </div>
-          <div class="project-links">
-            <a href="#" class="project-link">Live Demo →</a>
-            <a href="#" class="project-link secondary">View Template →</a>
-          </div>
-        </div>
-        <div class="project-visual reveal" data-tilt style="background:linear-gradient(135deg,#0f0f1a,#1a1a2e);perspective:1000px">
-          <div style="width:90%;height:85%;background:#15152a;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.4),0 0 0 1px rgba(184,134,11,0.15);transform:rotateY(-3deg) rotateX(1deg);transform-style:preserve-3d;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:10px">
-            <!-- Dashboard header -->
-            <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.06)">
-              <div style="font-size:13px;font-weight:700;color:#faf8f5">Sales Dashboard</div>
-              <div style="font-size:10px;color:#6b6560;padding:4px 10px;background:#0f0f1a;border-radius:6px;border:1px solid rgba(255,255,255,0.06)">Jan 2026 - Dec 2026</div>
-            </div>
-            <!-- KPI Cards -->
-            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
-              <div style="background:#0f0f1a;border-radius:8px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.06)">
-                <div style="font-size:8px;color:#6b6560;margin-bottom:2px">Revenue</div>
-                <div style="font-size:14px;font-weight:800;color:#faf8f5">$42,500</div>
-                <div style="font-size:9px;color:#22c55e;margin-top:2px">▲ +12%</div>
-              </div>
-              <div style="background:#0f0f1a;border-radius:8px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.06)">
-                <div style="font-size:8px;color:#6b6560;margin-bottom:2px">Orders</div>
-                <div style="font-size:14px;font-weight:800;color:#faf8f5">1,234</div>
-                <div style="font-size:9px;color:#22c55e;margin-top:2px">▲ +8%</div>
-              </div>
-              <div style="background:#0f0f1a;border-radius:8px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.06)">
-                <div style="font-size:8px;color:#6b6560;margin-bottom:2px">Customers</div>
-                <div style="font-size:14px;font-weight:800;color:#faf8f5">892</div>
-                <div style="font-size:9px;color:#22c55e;margin-top:2px">▲ +15%</div>
-              </div>
-              <div style="background:#0f0f1a;border-radius:8px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.06)">
-                <div style="font-size:8px;color:#6b6560;margin-bottom:2px">Profit</div>
-                <div style="font-size:14px;font-weight:800;color:#faf8f5">$12,300</div>
-                <div style="font-size:9px;color:#22c55e;margin-top:2px">▲ +22%</div>
-              </div>
-            </div>
-            <!-- Charts -->
-            <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;flex:1">
-              <div style="background:#0f0f1a;border-radius:8px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.06);display:flex;flex-direction:column">
-                <div style="font-size:9px;color:#6b6560;margin-bottom:6px;font-weight:600">Monthly Sales</div>
-                <div style="flex:1;display:flex;align-items:flex-end;gap:3px;padding:0 4px">
-                  <div style="flex:1;height:35%;background:linear-gradient(to top,#b8860b,#d4a574);border-radius:2px 2px 0 0"></div>
-                  <div style="flex:1;height:50%;background:linear-gradient(to top,#b8860b,#d4a574);border-radius:2px 2px 0 0"></div>
-                  <div style="flex:1;height:40%;background:linear-gradient(to top,#b8860b,#d4a574);border-radius:2px 2px 0 0"></div>
-                  <div style="flex:1;height:70%;background:linear-gradient(to top,#b8860b,#d4a574);border-radius:2px 2px 0 0"></div>
-                  <div style="flex:1;height:55%;background:linear-gradient(to top,#b8860b,#d4a574);border-radius:2px 2px 0 0"></div>
-                  <div style="flex:1;height:85%;background:linear-gradient(to top,#b8860b,#d4a574);border-radius:2px 2px 0 0"></div>
-                  <div style="flex:1;height:60%;background:linear-gradient(to top,#b8860b,#d4a574);border-radius:2px 2px 0 0"></div>
-                  <div style="flex:1;height:75%;background:linear-gradient(to top,#b8860b,#d4a574);border-radius:2px 2px 0 0"></div>
-                  <div style="flex:1;height:45%;background:linear-gradient(to top,#b8860b,#d4a574);border-radius:2px 2px 0 0"></div>
-                  <div style="flex:1;height:90%;background:linear-gradient(to top,#b8860b,#d4a574);border-radius:2px 2px 0 0"></div>
-                  <div style="flex:1;height:65%;background:linear-gradient(to top,#b8860b,#d4a574);border-radius:2px 2px 0 0"></div>
-                  <div style="flex:1;height:80%;background:linear-gradient(to top,#b8860b,#d4a574);border-radius:2px 2px 0 0"></div>
-                </div>
-              </div>
-              <div style="background:#0f0f1a;border-radius:8px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.06);display:flex;flex-direction:column;align-items:center;justify-content:center">
-                <div style="font-size:9px;color:#6b6560;margin-bottom:6px;font-weight:600">Categories</div>
-                <div style="width:50px;height:50px;border-radius:50%;background:conic-gradient(#b8860b 0deg 162deg,#d4a574 162deg 270deg,#e8d5b7 270deg 360deg);position:relative">
-                  <div style="position:absolute;inset:12px;background:#0f0f1a;border-radius:50%"></div>
-                </div>
-                <div style="font-size:7px;color:#6b6560;margin-top:6px;text-align:center">Products 45%<br>Services 30%<br>Other 25%</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <footer class="relative z-[2] bg-white px-5 sm:px-8 md:px-10 pb-10 pt-4 text-sm opacity-60 flex flex-wrap gap-6">
+    <span>Omar Benlaouer — Algeria</span>
+    <a href="mailto:bnomar798@gmail.com" class="underline underline-offset-2">bnomar798@gmail.com</a>
+    <a href="https://github.com/bnomar798-arch" target="_blank" rel="noopener" class="underline underline-offset-2">GitHub</a>
+    <a href="https://www.fiverr.com/omarbn570" target="_blank" rel="noopener" class="underline underline-offset-2">Fiverr</a>
+  </footer>
 
-  <!-- Project 4: Before/After Fix -->
-  <div class="project">
-    <div class="container">
-      <div class="project-inner">
-        <div class="project-info reveal">
-          <div class="project-num">04</div>
-          <h3 class="project-title">Spreadsheet Error Fix</h3>
-          <p class="project-desc">Fixed broken VLOOKUP, #REF, and #VALUE errors in a client's sales tracking spreadsheet. Delivered clean, documented formulas.</p>
-          <div class="project-tags">
-            <span class="project-tag">Excel</span>
-            <span class="project-tag">Google Sheets</span>
-            <span class="project-tag">Formula Fix</span>
-          </div>
-          <div class="project-links">
-            <a href="#" class="project-link">Before/After →</a>
-            <a href="#" class="project-link secondary">Details →</a>
-          </div>
-        </div>
-        <div class="project-visual reveal" data-tilt style="background:linear-gradient(135deg,#0f0f1a,#1a1a2e);perspective:1000px">
-          <div style="display:flex;gap:16px;width:85%;height:70%">
-            <div style="flex:1;background:#1a1a2e;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;border:1px solid rgba(239,68,68,0.2);box-shadow:0 8px 30px rgba(0,0,0,0.3)">
-              <div style="font-size:11px;color:#ef4444;font-weight:700;letter-spacing:0.1em">BEFORE</div>
-              <div style="height:8px;background:#2a1a1a;border-radius:4px"></div>
-              <div style="height:10px;background:#ef4444;border-radius:4px;width:80%;opacity:0.5"></div>
-              <div style="height:8px;background:#2a1a1a;border-radius:4px;width:60%"></div>
-              <div style="height:8px;background:#2a1a1a;border-radius:4px;width:90%"></div>
-              <div style="height:8px;background:#2a1a1a;border-radius:4px;width:40%"></div>
-            </div>
-            <div style="flex:1;background:#1a2a1a;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;border:1px solid rgba(34,197,94,0.2);box-shadow:0 8px 30px rgba(0,0,0,0.3)">
-              <div style="font-size:11px;color:#22c55e;font-weight:700;letter-spacing:0.1em">AFTER</div>
-              <div style="height:8px;background:#1a3a2a;border-radius:4px"></div>
-              <div style="height:10px;background:#22c55e;border-radius:4px;width:80%;opacity:0.5"></div>
-              <div style="height:8px;background:#1a3a2a;border-radius:4px;width:60%"></div>
-              <div style="height:8px;background:#1a3a2a;border-radius:4px;width:90%"></div>
-              <div style="height:8px;background:#1a3a2a;border-radius:4px;width:40%"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  <script>
+    // ---------- TYPEWRITER ----------
+    (function () {
+      const text = "Glad you stopped in. I build fast websites, Chrome extensions, and dashboards that actually work. Now, what are we building?";
+      const el = document.getElementById('typewriter');
+      const speed = 38, startDelay = 600;
+      let i = 0;
+      setTimeout(function () {
+        const timer = setInterval(function () {
+          i++;
+          el.textContent = text.slice(0, i);
+          if (i < text.length) {
+            const cursor = document.createElement('span');
+            cursor.className = 'cursor-blink inline-block w-[2px] h-[1.1em] bg-black align-middle ml-[2px]';
+            el.appendChild(cursor);
+          } else {
+            clearInterval(timer);
+          }
+        }, speed);
+      }, startDelay);
+    })();
 
-<!-- About -->
-<section id="about" class="about">
-  <div class="container">
-    <div class="about-inner">
-      <div class="about-left reveal">
-        <div class="section-label">About</div>
-        <h2>I build things that work.</h2>
-        <p>I'm Omar, a web developer and spreadsheet automation specialist based in Algeria. I build fast, hand-coded websites and clean dashboards for small businesses worldwide.</p>
-        <p>No WordPress, no page builders, no monthly fees. Just clean code that loads in under a second and does exactly what you need.</p>
-        <p>I speak English, French, and Arabic — so I work with clients across the Gulf, Europe, and North America.</p>
-      </div>
-      <div class="about-right reveal">
-        <div class="about-stat">
-          <div class="about-stat-num">0.8s</div>
-          <div class="about-stat-label">Average page load time</div>
-        </div>
-        <div class="about-stat">
-          <div class="about-stat-num">96</div>
-          <div class="about-stat-label">Lighthouse performance score</div>
-        </div>
-        <div class="about-stat">
-          <div class="about-stat-num">3</div>
-          <div class="about-stat-label">Languages spoken (EN, FR, AR)</div>
-        </div>
-        <div class="about-stat">
-          <div class="about-stat-num">24h</div>
-          <div class="about-stat-label">Average response time</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+    // ---------- PILLS REVEAL (independent of typewriter) ----------
+    setTimeout(function () {
+      document.getElementById('pills').classList.add('is-visible');
+    }, 400);
 
-<!-- Contact -->
-<section id="contact" class="contact">
-  <div class="container">
-    <div class="section-label">Contact</div>
-    <h2>Let's work<br><span class="accent">together.</span></h2>
-    <p>Send me a message with your idea and I'll tell you honestly if I can deliver it before you order. I reply within 1 hour.</p>
-    <div class="contact-links">
-      <a href="https://www.fiverr.com/omarbn570" target="_blank">Hire on Fiverr →</a>
-      <a href="mailto:bnomar798@gmail.com">Email me →</a>
-      <a href="https://github.com/omarbn570" target="_blank">GitHub →</a>
-    </div>
-  </div>
-</section>
+    // ---------- MOBILE MENU ----------
+    (function () {
+      const btn = document.getElementById('menu-toggle');
+      const overlay = document.getElementById('mobile-overlay');
+      let open = false;
+      btn.addEventListener('click', function () {
+        open = !open;
+        btn.classList.toggle('menu-open', open);
+        overlay.style.display = open ? 'flex' : 'none';
+        overlay.style.opacity = open ? '1' : '0';
+        overlay.style.pointerEvents = open ? 'auto' : 'none';
+      });
+      overlay.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          open = false;
+          btn.classList.remove('menu-open');
+          overlay.style.opacity = '0';
+          overlay.style.pointerEvents = 'none';
+          setTimeout(function () { overlay.style.display = 'none'; }, 200);
+        });
+      });
+    })();
 
-<!-- Footer -->
-<footer>
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-links">
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-        <a href="https://github.com/omarbn570" target="_blank">GitHub</a>
-        <a href="https://www.fiverr.com/omarbn570" target="_blank">Fiverr</a>
-      </div>
-      <div style="text-align:right">
-        <div class="footer-copy">© 2026 Omar B. — Web Developer & Spreadsheet Specialist</div>
-        <div class="footer-music">Built with ♥ and clean code. Hosted on Netlify.</div>
-      </div>
-    </div>
-  </div>
-</footer>
+    // ---------- COPY EMAIL ----------
+    document.getElementById('copy-email').addEventListener('click', function () {
+      const email = 'bnomar798@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          const b = document.getElementById('copy-email');
+          const old = b.innerHTML;
+          b.childNodes[0].textContent = 'Copied: ';
+          setTimeout(function () { b.innerHTML = old; }, 1400);
+        }).catch(function () {});
+      }
+    });
 
-<!-- Three.js 3D Hero -->
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const canvas = document.getElementById('hero-canvas');
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-const geometry = new THREE.TorusKnotGeometry(1.2, 0.4, 128, 32);
-const material = new THREE.MeshPhysicalMaterial({
-  color: 0xb8860b, metalness: 0.15, roughness: 0.25, transmission: 0.5,
-  thickness: 0.8, transparent: true, opacity: 0.75, clearcoat: 1.0, clearcoatRoughness: 0.1, ior: 1.5
-});
-const torus = new THREE.Mesh(geometry, material);
-scene.add(torus);
-const particleCount = 200;
-const particleGeometry = new THREE.BufferGeometry();
-const particlePositions = new Float32Array(particleCount * 3);
-for (let i = 0; i < particleCount * 3; i++) particlePositions[i] = (Math.random() - 0.5) * 15;
-particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
-const particleMaterial = new THREE.PointsMaterial({ color: 0xd4a574, size: 0.03, transparent: true, opacity: 0.6, sizeAttenuation: true });
-const particles = new THREE.Points(particleGeometry, particleMaterial);
-scene.add(particles);
-const ambientLight = new THREE.AmbientLight(0xffffff, 0.4); scene.add(ambientLight);
-const pointLight1 = new THREE.PointLight(0xd4a574, 1.5, 50); pointLight1.position.set(5, 5, 5); scene.add(pointLight1);
-const pointLight2 = new THREE.PointLight(0xfaf8f5, 0.8, 50); pointLight2.position.set(-5, -3, 3); scene.add(pointLight2);
-const pointLight3 = new THREE.PointLight(0xb8860b, 0.6, 50); pointLight3.position.set(0, -5, -3); scene.add(pointLight3);
-camera.position.z = 6;
-let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
-document.addEventListener('mousemove', (e) => { targetX = (e.clientX / window.innerWidth) * 2 - 1; targetY = -(e.clientY / window.innerHeight) * 2 + 1; });
-const clock = new THREE.Clock();
-function animate() {
-  requestAnimationFrame(animate);
-  const elapsed = clock.getElapsedTime();
-  mouseX += (targetX - mouseX) * 0.05; mouseY += (targetY - mouseY) * 0.05;
-  torus.rotation.x = elapsed * 0.15 + mouseY * 0.3;
-  torus.rotation.y = elapsed * 0.2 + mouseX * 0.3;
-  torus.position.x = mouseX * 0.5; torus.position.y = mouseY * 0.3;
-  particles.rotation.y = elapsed * 0.02; particles.rotation.x = elapsed * 0.01;
-  pointLight1.position.x = Math.sin(elapsed * 0.5) * 3; pointLight1.position.y = Math.cos(elapsed * 0.3) * 2;
-  renderer.render(scene, camera);
-}
-animate();
-window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
-</script>
+    // ---------- MOUSE-SCRUB VIDEO ----------
+    (function () {
+      const video = document.getElementById('hero-video');
+      const SENSITIVITY = 0.8;
+      let prevX = null, targetTime = 0, seeking = false;
 
-<!-- 3D Tilt on project cards -->
-<script>
-document.querySelectorAll('[data-tilt]').forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left; const y = e.clientY - rect.top;
-    const centerX = rect.width / 2; const centerY = rect.height / 2;
-    const rotateX = (y - centerY) / 20; const rotateY = (centerX - x) / 20;
-    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-  });
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
-  });
-});
-</script>
+      video.addEventListener('loadedmetadata', function () {
+        targetTime = 0;
+        try { video.currentTime = 0; } catch (e) {}
+      });
 
-<!-- Reveal on scroll -->
-<script>
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
+      function doSeek() {
+        if (!isFinite(video.duration) || video.duration <= 0) return;
+        if (Math.abs(video.currentTime - targetTime) < 0.02) return;
+        seeking = true;
+        try { video.currentTime = targetTime; } catch (e) { seeking = false; }
+      }
+
+      window.addEventListener('mousemove', function (e) {
+        const x = e.clientX;
+        if (prevX !== null && isFinite(video.duration) && video.duration > 0) {
+          const delta = x - prevX;
+          targetTime += (delta / window.innerWidth) * SENSITIVITY * video.duration;
+          targetTime = Math.max(0, Math.min(targetTime, video.duration - 0.01));
+          if (!seeking) doSeek();
+        }
+        prevX = x;
+      });
+
+      video.addEventListener('seeked', function () {
+        seeking = false;
+        if (Math.abs(video.currentTime - targetTime) > 0.02) doSeek();
+      });
+    })();
+  </script>
 </body>
 </html>
-<!--
-  PORTFOLIO NOTES:
-  - Dark luxury theme (obsidian + ivory + amber) — coordinated & cohesive
-  - 3D Torus Knot (glassmorphism, amber) in hero — mouse interactive
-  - 200 particles floating in background
-  - 3D tilt effect on project cards (mousemove)
-  - 4 project mockups (landing page, multi-page site, dashboard, before/after)
-  - Inspired by david-hckh.com (minimal, warm luxury) + 3D elevation
-  - Replace placeholder links (#) with real demo/code/video links
-  - Replace project images with real screenshots
-  - Deploy to Netlify: drag & drop this folder
-  - Custom domain: $10/year (optional)
-  - Add Google Analytics for tracking
--->
