@@ -224,7 +224,7 @@
         const x = e.clientX;
         if (prevX !== null && isFinite(video.duration) && video.duration > 0) {
           const delta = x - prevX;
-          targetTime += (delta / window.innerWidth) * SENSITIVITY * video.duration;
+          targetTime -= (delta / window.innerWidth) * SENSITIVITY * video.duration;
           targetTime = Math.max(0, Math.min(targetTime, video.duration - 0.01));
           if (!seeking) doSeek();
         }
