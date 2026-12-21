@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Omar B. — Web Developer & Spreadsheet Automation</title>
-  <meta name="description" content="Omar Benlaouer — hand-coded responsive websites, Chrome extensions and Excel/Google Sheets dashboards." />
+  <title>Omar B.® — Web Developer, Apps &amp; Automation</title>
+  <meta name="description" content="Omar Benlaouer — Hand-coded websites, mobile apps (Layli &amp; Crino), Chrome extensions, and Excel/Google Sheets automation." />
+  <meta name="keywords" content="Omar Benlaouer, Web Developer, Layli Baby Sleep, Crino Football, Chrome Extensions, Google Sheets Templates, Fiverr" />
   <link rel="preconnect" href="https://db.onlinewebfonts.com" />
   <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium" />
   <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/1aa3377e489837a26d019bba501e779d?family=HelveticaNowDisplayW01-Rg" />
@@ -13,16 +14,20 @@
     :root {
       --font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
       --font-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Arial, sans-serif;
+      --amber: #d4af37;
     }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: var(--font-body);
-      background: #fff;
-      color: #000;
+      background: #0a0a0c;
+      color: #ffffff;
+      overflow-x: hidden;
     }
     .logo-font { font-family: var(--font-heading); }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
     .cursor-blink { animation: blink 1s step-end infinite; }
-    .pill-reveal { opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .4s ease; }
+    .pill-reveal { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
     .pill-reveal.is-visible { opacity: 1; transform: translateY(0); }
     .bar-top { transform: translateY(0) rotate(0deg); }
     .bar-mid { opacity: 1; }
@@ -30,121 +35,365 @@
     .menu-open .bar-top { transform: translateY(7px) rotate(45deg); }
     .menu-open .bar-mid { opacity: 0; }
     .menu-open .bar-bot { transform: translateY(-7px) rotate(-45deg); }
-    html { scroll-behavior: smooth; }
+
+    /* Futuristic Minimal Luxury Glass & Glow */
+    .glass-card {
+      background: rgba(18, 18, 22, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 25px -5px rgba(212, 175, 55, 0.12);
+    }
+    .glass-light {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background 0.3s ease;
+    }
+    .glass-light:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.12);
+    }
+    .hero-gradient {
+      background: linear-gradient(90deg, rgba(10,10,12,0.88) 0%, rgba(10,10,12,0.55) 48%, rgba(10,10,12,0.15) 100%);
+    }
+    @media (max-width: 768px) {
+      .hero-gradient {
+        background: linear-gradient(0deg, rgba(10,10,12,0.95) 0%, rgba(10,10,12,0.7) 55%, rgba(10,10,12,0.25) 100%);
+      }
+    }
+    .gold-badge {
+      background: rgba(212, 175, 55, 0.14);
+      color: #f3d474;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
   </style>
 </head>
-<body class="antialiased">
+<body class="antialiased selection:bg-white selection:text-black">
 
-  <!-- MOUSE-SCRUB BACKGROUND VIDEO -->
-  <video id="hero-video" class="fixed inset-0 z-0 w-full h-full object-cover object-[70%_center]" muted playsinline preload="auto" src="Make_avatar_move_head_870626e1.mp4"></video>
+  <!-- MOUSE & TOUCH SCRUB 3D AVATAR VIDEO -->
+  <video id="hero-video" class="fixed inset-0 z-0 w-full h-full object-cover object-[72%_center] opacity-90" muted playsinline preload="auto" src="Make_avatar_move_head_870626e1.mp4"></video>
+  <div class="fixed inset-0 z-0 hero-gradient pointer-events-none"></div>
 
   <!-- MOBILE OVERLAY -->
-  <div id="mobile-overlay" class="hidden md:hidden fixed inset-0 z-[9] bg-white/95 backdrop-blur-sm flex-col justify-center items-start px-8 gap-8" style="opacity:0; pointer-events:none;">
-    <a href="#work" class="text-[32px] font-medium">Work</a>
-    <a href="#services" class="text-[32px] font-medium">Services</a>
-    <a href="#gigs" class="text-[32px] font-medium">Gigs</a>
-    <a href="#shop" class="text-[32px] font-medium">Shop</a>
-    <a href="mailto:bnomar798@gmail.com" class="text-[32px] font-medium underline underline-offset-4">Get in touch</a>
+  <div id="mobile-overlay" class="hidden md:hidden fixed inset-0 z-30 bg-[#0a0a0c]/95 backdrop-blur-xl flex-col justify-center items-start px-8 gap-6 text-white" style="opacity:0; pointer-events:none;">
+    <a href="#apps" class="text-3xl font-medium hover:text-[#f3d474] transition-colors">Apps</a>
+    <a href="#work" class="text-3xl font-medium hover:text-[#f3d474] transition-colors">Services</a>
+    <a href="#tools" class="text-3xl font-medium hover:text-[#f3d474] transition-colors">Free Tool</a>
+    <a href="#shop" class="text-3xl font-medium hover:text-[#f3d474] transition-colors">Shop</a>
+    <a href="mailto:bnomar798@gmail.com" class="text-3xl font-medium underline underline-offset-4 text-[#f3d474]">Get in touch</a>
   </div>
 
   <!-- NAVBAR -->
-  <header class="fixed top-0 left-0 w-full z-10 flex items-center justify-between px-5 sm:px-8 py-4 sm:py-5">
-    <a href="#top" class="flex flex-row items-center gap-3">
-      <span class="logo-font text-[21px] sm:text-[26px] tracking-tight black select-none">Omar B.®</span>
-      <span class="text-[25px] sm:text-[30px] black select-none" style="letter-spacing:-0.02em;">✳︎</span>
+  <header class="fixed top-0 left-0 w-full z-40 flex items-center justify-between px-5 sm:px-8 py-4 sm:py-5 bg-[#0a0a0c]/60 backdrop-blur-md border-b border-white/5">
+    <a href="#top" class="flex flex-row items-center gap-2.5 text-white">
+      <span class="logo-font text-[20px] sm:text-[24px] tracking-tight select-none">Omar B.®</span>
+      <span class="text-[22px] sm:text-[26px] text-[#d4af37] select-none">✳︎</span>
     </a>
 
-    <nav class="hidden md:flex flex-row items-center text-[23px] black gap-1">
-      <a href="#work" class="hover:opacity-60 transition-opacity">Work</a><span>, </span>
-      <a href="#services" class="hover:opacity-60 transition-opacity">Services</a><span>, </span>
-      <a href="#gigs" class="hover:opacity-60 transition-opacity">Gigs</a><span>, </span>
-      <a href="#shop" class="hover:opacity-60 transition-opacity">Shop</a>
+    <nav class="hidden md:flex flex-row items-center text-[17px] text-white/85 gap-6">
+      <a href="#apps" class="hover:text-white transition-colors">Apps</a>
+      <a href="#work" class="hover:text-white transition-colors">Services</a>
+      <a href="#tools" class="hover:text-white transition-colors">Free Tool</a>
+      <a href="#shop" class="hover:text-white transition-colors">Shop</a>
     </nav>
 
-    <a href="mailto:bnomar798@gmail.com" class="hidden md:block text-[23px] black underline underline-offset-2 hover:opacity-60 transition-opacity">Get in touch</a>
+    <div class="hidden md:flex items-center gap-4">
+      <a href="https://www.fiverr.com/omarbn570" target="_blank" rel="noopener" class="text-sm px-4 py-2 rounded-full border border-white/20 text-white hover:bg-white hover:text-black transition-all">Hire on Fiverr ↗</a>
+      <a href="mailto:bnomar798@gmail.com" class="text-sm px-4 py-2 rounded-full bg-white text-black font-medium hover:bg-[#f3d474] transition-all">Get in touch</a>
+    </div>
 
     <button id="menu-toggle" aria-label="Toggle menu" class="md:hidden flex flex-col gap-[5px] p-2" type="button">
-      <span class="bar-top w-6 h-[2px] bg-black block transition-all duration-300"></span>
-      <span class="bar-mid w-6 h-[2px] bg-black block transition-all duration-300"></span>
-      <span class="bar-bot w-6 h-[2px] bg-black block transition-all duration-300"></span>
+      <span class="bar-top w-6 h-[2px] bg-white block transition-all duration-300"></span>
+      <span class="bar-mid w-6 h-[2px] bg-white block transition-all duration-300"></span>
+      <span class="bar-bot w-6 h-[2px] bg-white block transition-all duration-300"></span>
     </button>
   </header>
 
   <!-- HERO -->
-  <main id="top" class="relative z-[1] h-screen flex flex-col justify-end md:justify-center pb-12 md:pb-0 px-5 sm:px-8 md:px-10 overflow-hidden">
-    <div class="max-w-xl relative z-10">
-      <div class="pointer-events-none select-none mb-5 sm:mb-6" style="font-size:clamp(18px,4vw,26px); line-height:1.3; font-weight:400; color:#000; filter:blur(4px);">
-        Hey there, meet Omar,<br />
-        Mainframe's Adaptive Response Interface Agent
+  <main id="top" class="relative z-10 min-h-screen flex flex-col justify-end md:justify-center pb-14 pt-24 md:py-0 px-5 sm:px-8 md:px-12">
+    <div class="max-w-2xl relative z-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full gold-badge text-xs tracking-wide uppercase mb-5">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#f3d474] animate-pulse"></span>
+        Interactive 3D Portfolio · Move cursor to control avatar
       </div>
 
-      <p id="typewriter" class="black mb-5 sm:mb-6" style="font-size:clamp(18px,4vw,26px); line-height:1.35; font-weight:400; min-height:54px;"></p>
+      <div class="pointer-events-none select-none mb-3 text-white/30 text-sm sm:text-base tracking-wide">
+        Mainframe Adaptive Interface — Omar Benlaouer
+      </div>
 
-      <div id="pills" class="pill-reveal flex flex-wrap gap-y-1">
-        <a href="#gigs" class="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-200">Build me a site</a>
-        <a href="https://www.fiverr.com/omarbn570" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-200">See my gigs</a>
-        <a href="mailto:bnomar798@gmail.com" class="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-200">Say hello</a>
-        <a href="#work" class="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-200">Browse the work</a>
-        <button id="copy-email" type="button" class="inline-flex items-center justify-center gap-2 sm:gap-3 text-white bg-transparent border border-white rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-white hover:text-black transition-colors duration-200">
-          <span>Reach me: <span class="underline underline-offset-1">bnomar798@gmail.com</span></span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <p id="typewriter" class="text-white mb-7" style="font-size:clamp(22px,4.2vw,34px); line-height:1.28; font-weight:400; min-height:92px;"></p>
+
+      <div id="pills" class="pill-reveal flex flex-wrap gap-2.5">
+        <a href="#apps" class="inline-flex items-center justify-center bg-white text-black rounded-full text-sm px-5 py-2.5 font-medium hover:bg-[#f3d474] transition-colors duration-200">Explore My Apps</a>
+        <a href="#shop" class="inline-flex items-center justify-center bg-white/10 text-white border border-white/15 backdrop-blur-md rounded-full text-sm px-5 py-2.5 hover:bg-white hover:text-black transition-colors duration-200">Digital Products</a>
+        <a href="#work" class="inline-flex items-center justify-center bg-white/10 text-white border border-white/15 backdrop-blur-md rounded-full text-sm px-5 py-2.5 hover:bg-white hover:text-black transition-colors duration-200">Hire for Services</a>
+        <button id="copy-email" type="button" class="inline-flex items-center justify-center gap-2 text-white/85 bg-transparent border border-white/25 rounded-full text-sm px-5 py-2.5 hover:border-white hover:text-white transition-colors duration-200">
+          <span id="copy-label">bnomar798@gmail.com</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         </button>
       </div>
     </div>
   </main>
 
-  <!-- WORK / SERVICES -->
-  <section id="work" class="relative z-[2] bg-white px-5 sm:px-8 md:px-10 py-20">
-    <h2 class="logo-font text-3xl sm:text-5xl tracking-tight mb-10">Selected work.</h2>
-    <div class="grid sm:grid-cols-2 gap-5 max-w-4xl">
-      <a href="https://www.fiverr.com/omarbn570/build-a-responsive-landing-page-in-html-css-and-javascript" target="_blank" rel="noopener" class="group border border-black/10 rounded-2xl p-6 hover:bg-black hover:text-white transition-colors duration-200">
-        <p class="text-sm opacity-60 mb-2">01 — Web</p>
-        <h3 class="text-2xl mb-2">Responsive landing pages</h3>
-        <p class="text-sm opacity-70">Hand-coded HTML/CSS/JS. Fast, mobile-first, no page builders. From $80.</p>
-      </a>
-      <a href="https://www.fiverr.com/omarbn570/build-a-multipage-static-website-in-html-css-and-javascript" target="_blank" rel="noopener" class="group border border-black/10 rounded-2xl p-6 hover:bg-black hover:text-white transition-colors duration-200">
-        <p class="text-sm opacity-60 mb-2">02 — Web</p>
-        <h3 class="text-2xl mb-2">Multi-page static sites</h3>
-        <p class="text-sm opacity-70">3 to 8 pages, clean structure, source files included. From $80.</p>
-      </a>
-      <a id="services" href="https://www.fiverr.com/omarbn570/fix-your-excel-or-google-sheets-formula-error-or-broken-file-fast" target="_blank" rel="noopener" class="group border border-black/10 rounded-2xl p-6 hover:bg-black hover:text-white transition-colors duration-200">
-        <p class="text-sm opacity-60 mb-2">03 — Data</p>
-        <h3 class="text-2xl mb-2">Excel / Sheets fixes</h3>
-        <p class="text-sm opacity-70">Broken formulas repaired fast. Same-day delivery. From $15.</p>
-      </a>
-      <a href="https://payhip.com/b/1La8A" target="_blank" rel="noopener" class="group border border-black/10 rounded-2xl p-6 hover:bg-black hover:text-white transition-colors duration-200">
-        <p class="text-sm opacity-60 mb-2">04 — Data</p>
-        <h3 class="text-2xl mb-2">KPI dashboards</h3>
-        <p class="text-sm opacity-70">Google Sheets templates and custom dashboards. Template $9.</p>
-      </a>
+  <!-- FLAGSHIP APPS (LAYLI & CRINO) -->
+  <section id="apps" class="relative z-20 bg-[#0d0d11]/95 backdrop-blur-xl border-t border-white/10 px-5 sm:px-8 md:px-12 py-24">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-[#f3d474] mb-2">Live Products</p>
+          <h2 class="logo-font text-3xl sm:text-5xl tracking-tight text-white">Flagship Apps.</h2>
+        </div>
+        <p class="text-sm text-white/60 max-w-md">Cross-platform web and mobile applications built from scratch for real daily utility.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- LAYLI -->
+        <div class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-white/80">Parenting &amp; Health PWA</span>
+              <span class="text-xs text-[#f3d474]">Android APK · iOS IPA · Web</span>
+            </div>
+            <h3 class="logo-font text-2xl sm:text-3xl text-white mb-3">Layli — Baby Sleep Tracker</h3>
+            <p class="text-sm sm:text-base text-white/70 leading-relaxed mb-6">
+              Smart baby sleep schedule &amp; wake-window assistant. Helps exhausted parents predict optimal nap times, track sleep logs, and build calmer bedtime routines.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 pt-4 border-t border-white/10">
+            <a href="https://layli-babysleep.netlify.app/" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-white text-black text-xs sm:text-sm font-medium hover:bg-[#f3d474] transition-colors">Launch Web App ↗</a>
+            <a href="https://layli-babysleep.netlify.app/layli-android-v1.0.0.apk" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-white/10 text-white text-xs sm:text-sm hover:bg-white/20 transition-colors">Download APK</a>
+            <a href="#tools" class="px-4 py-2 rounded-full border border-white/15 text-white/80 text-xs sm:text-sm hover:text-white transition-colors">Free Wake Calculator</a>
+          </div>
+        </div>
+
+        <!-- CRINO -->
+        <div class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-white/80">Sports &amp; Team Organizer</span>
+              <span class="text-xs text-[#f3d474]">Android APK · iOS IPA · Web</span>
+            </div>
+            <h3 class="logo-font text-2xl sm:text-3xl text-white mb-3">Crino — Football Match Hub</h3>
+            <p class="text-sm sm:text-base text-white/70 leading-relaxed mb-6">
+              Organize local football matches, manage squad lineups, track pitch bookings, and coordinate players in real time without messy group chats.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 pt-4 border-t border-white/10">
+            <a href="https://crino.dpdns.org/" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-white text-black text-xs sm:text-sm font-medium hover:bg-[#f3d474] transition-colors">Launch Web App ↗</a>
+            <a href="https://crino.dpdns.org/crino-android-v1.0.2.apk" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-white/10 text-white text-xs sm:text-sm hover:bg-white/20 transition-colors">Download APK</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="gigs" class="relative z-[2] bg-black text-white px-5 sm:px-8 md:px-10 py-16">
-    <h2 class="logo-font text-3xl sm:text-5xl tracking-tight mb-6">Four services. One standard.</h2>
-    <p class="max-w-xl opacity-70 mb-8">I hand-code every project, deliver the source files, and keep revisions short. No bloat, no monthly fees.</p>
-    <a href="https://www.fiverr.com/omarbn570" target="_blank" rel="noopener" class="inline-flex items-center rounded-full bg-white text-black px-5 py-2 text-sm hover:opacity-70 transition-opacity">Open Fiverr profile ↗</a>
+  <!-- SERVICES -->
+  <section id="work" class="relative z-20 bg-[#faf8f5] text-black px-5 sm:px-8 md:px-12 py-24">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-[#9a7b1c] mb-2">Freelance &amp; Custom Builds</p>
+          <h2 class="logo-font text-3xl sm:text-5xl tracking-tight">Services.</h2>
+        </div>
+        <p class="text-sm text-black/65 max-w-md">Hand-coded delivery with full source files, fast turnaround, and zero monthly bloat.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5">
+        <a href="https://www.fiverr.com/omarbn570/build-a-responsive-landing-page-in-html-css-and-javascript" target="_blank" rel="noopener" class="glass-light rounded-2xl p-7 flex flex-col justify-between group">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs uppercase tracking-wider text-black/50">01 — Web Development</span>
+              <span class="text-xs font-medium px-3 py-1 rounded-full bg-black text-white">From $80</span>
+            </div>
+            <h3 class="logo-font text-2xl mb-2 group-hover:text-[#9a7b1c] transition-colors">Responsive Landing Pages</h3>
+            <p class="text-sm text-black/70 leading-relaxed">Hand-coded HTML/CSS/JS pages built for speed, conversions, and mobile devices. No bloated page builders.</p>
+          </div>
+          <span class="mt-6 text-xs font-medium underline underline-offset-4">Order on Fiverr ↗</span>
+        </a>
+
+        <a href="https://www.fiverr.com/omarbn570/build-a-multipage-static-website-in-html-css-and-javascript" target="_blank" rel="noopener" class="glass-light rounded-2xl p-7 flex flex-col justify-between group">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs uppercase tracking-wider text-black/50">02 — Full Websites</span>
+              <span class="text-xs font-medium px-3 py-1 rounded-full bg-black text-white">From $80</span>
+            </div>
+            <h3 class="logo-font text-2xl mb-2 group-hover:text-[#9a7b1c] transition-colors">Multi-Page Static Websites</h3>
+            <p class="text-sm text-black/70 leading-relaxed">3 to 8 pages with clean SEO architecture, interactive animations, and full source code ownership.</p>
+          </div>
+          <span class="mt-6 text-xs font-medium underline underline-offset-4">Order on Fiverr ↗</span>
+        </a>
+
+        <a id="services" href="https://www.fiverr.com/omarbn570/fix-your-excel-or-google-sheets-formula-error-or-broken-file-fast" target="_blank" rel="noopener" class="glass-light rounded-2xl p-7 flex flex-col justify-between group">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs uppercase tracking-wider text-black/50">03 — Spreadsheet Repair</span>
+              <span class="text-xs font-medium px-3 py-1 rounded-full bg-black text-white">From $15</span>
+            </div>
+            <h3 class="logo-font text-2xl mb-2 group-hover:text-[#9a7b1c] transition-colors">Excel &amp; Google Sheets Fixes</h3>
+            <p class="text-sm text-black/70 leading-relaxed">Broken formulas (#REF!, #VALUE!, VLOOKUP/XLOOKUP) diagnosed and repaired fast with same-day delivery.</p>
+          </div>
+          <span class="mt-6 text-xs font-medium underline underline-offset-4">Order on Fiverr ↗</span>
+        </a>
+
+        <a href="mailto:bnomar798@gmail.com?subject=Custom%20Chrome%20Extension%20or%20Web%20App" class="glass-light rounded-2xl p-7 flex flex-col justify-between group">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs uppercase tracking-wider text-black/50">04 — Browser &amp; AI Tools</span>
+              <span class="text-xs font-medium px-3 py-1 rounded-full bg-black text-white">Custom Quote</span>
+            </div>
+            <h3 class="logo-font text-2xl mb-2 group-hover:text-[#9a7b1c] transition-colors">Chrome Extensions &amp; Automation</h3>
+            <p class="text-sm text-black/70 leading-relaxed">Manifest V3 browser extensions, workflow scrapers, and custom web utilities tailored to your business.</p>
+          </div>
+          <span class="mt-6 text-xs font-medium underline underline-offset-4">Request Quote ↗</span>
+        </a>
+      </div>
+    </div>
   </section>
 
-  <section id="shop" class="relative z-[2] bg-white px-5 sm:px-8 md:px-10 py-16">
-    <h2 class="logo-font text-3xl sm:text-5xl tracking-tight mb-6">Shop.</h2>
-    <p class="max-w-xl opacity-70 mb-8">Ready-made template: Google Sheets KPI dashboard with automatic profit, margin and status formulas.</p>
-    <a href="https://payhip.com/b/1La8A" target="_blank" rel="noopener" class="inline-flex items-center rounded-full bg-black text-white px-5 py-2 text-sm hover:opacity-70 transition-opacity">Get the $9 template ↗</a>
+  <!-- INTERACTIVE FREE TOOL (TRAFFIC MAGNET) -->
+  <section id="tools" class="relative z-20 bg-[#0a0a0c] text-white border-t border-white/10 px-5 sm:px-8 md:px-12 py-24">
+    <div class="max-w-5xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5">
+        <span class="text-xs uppercase tracking-widest text-[#f3d474] block mb-2">Free Interactive Utility</span>
+        <h2 class="logo-font text-3xl sm:text-4xl tracking-tight mb-4">Baby Wake Window Calculator.</h2>
+        <p class="text-sm text-white/70 leading-relaxed mb-6">
+          Select your baby's age to calculate ideal awake times between naps and prevent overtiredness. Powered by Layli.
+        </p>
+        <a href="https://layli-babysleep.netlify.app/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm text-[#f3d474] underline underline-offset-4 hover:opacity-80">
+          Open full Layli Sleep App ↗
+        </a>
+      </div>
+
+      <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8">
+        <label for="baby-age" class="block text-xs uppercase tracking-wider text-white/60 mb-2">Select Baby Age</label>
+        <select id="baby-age" class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#f3d474] mb-6">
+          <option value="0-1" class="bg-[#121216]">0 – 4 Weeks (Newborn)</option>
+          <option value="1-2" class="bg-[#121216]">1 – 2 Months</option>
+          <option value="3-4" class="bg-[#121216]" selected>3 – 4 Months</option>
+          <option value="5-7" class="bg-[#121216]">5 – 7 Months</option>
+          <option value="8-10" class="bg-[#121216]">8 – 10 Months</option>
+          <option value="11-14" class="bg-[#121216]">11 – 14 Months</option>
+          <option value="15-24" class="bg-[#121216]">15 – 24 Months</option>
+        </select>
+
+        <div id="wake-result" class="grid sm:grid-cols-3 gap-4 mb-6">
+          <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+            <p class="text-xs text-white/50 mb-1">Wake Window</p>
+            <p id="res-window" class="logo-font text-xl text-[#f3d474]">75 – 120 min</p>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+            <p class="text-xs text-white/50 mb-1">Daily Naps</p>
+            <p id="res-naps" class="logo-font text-xl text-white">4 Naps</p>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+            <p class="text-xs text-white/50 mb-1">Total Day Sleep</p>
+            <p id="res-total" class="logo-font text-xl text-white">3.5 – 4.5 hrs</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-white/10">
+          <p id="res-tip" class="text-xs text-white/70">Watch for sleepy cues around 75 minutes to avoid cortisol spikes.</p>
+          <a href="https://payhip.com/b/1La8A" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center justify-center px-4 py-2 rounded-full bg-white text-black text-xs font-medium hover:bg-[#f3d474] transition-colors">
+            Printable Sleep Bundle ($7) ↗
+          </a>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <footer class="relative z-[2] bg-white px-5 sm:px-8 md:px-10 pb-10 pt-4 text-sm opacity-60 flex flex-wrap gap-6">
-    <span>Omar Benlaouer — Algeria</span>
-    <a href="mailto:bnomar798@gmail.com" class="underline underline-offset-2">bnomar798@gmail.com</a>
-    <a href="https://github.com/bnomar798-arch" target="_blank" rel="noopener" class="underline underline-offset-2">GitHub</a>
-    <a href="https://www.fiverr.com/omarbn570" target="_blank" rel="noopener" class="underline underline-offset-2">Fiverr</a>
+  <!-- DIGITAL SHOP (PAYHIP) -->
+  <section id="shop" class="relative z-20 bg-white text-black px-5 sm:px-8 md:px-12 py-24">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-[#9a7b1c] mb-2">Instant Digital Downloads</p>
+          <h2 class="logo-font text-3xl sm:text-5xl tracking-tight">Digital Shop.</h2>
+        </div>
+        <p class="text-sm text-black/65 max-w-md">Ready-to-use templates, printable guides, and prompt systems. Instant delivery via Payhip.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Product 1 -->
+        <div class="glass-light rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs uppercase tracking-wider text-black/50">Spreadsheet</span>
+              <span class="logo-font text-lg font-medium">$9</span>
+            </div>
+            <h3 class="logo-font text-xl mb-2">Google Sheets KPI Dashboard</h3>
+            <p class="text-sm text-black/70 mb-6">Automated revenue, expense, profit margin, and status tracking formulas ready for immediate business use.</p>
+          </div>
+          <a href="https://payhip.com/b/1La8A" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center rounded-full bg-black text-white py-2.5 text-sm font-medium hover:bg-[#9a7b1c] transition-colors">Buy Template — $9 ↗</a>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="glass-light rounded-2xl p-6 flex flex-col justify-between border-black/20">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs uppercase tracking-wider text-[#9a7b1c] font-medium">Parenting PDF</span>
+              <span class="logo-font text-lg font-medium">$7</span>
+            </div>
+            <h3 class="logo-font text-xl mb-2">Baby Sleep Wake Windows &amp; Log Bundle</h3>
+            <p class="text-sm text-black/70 mb-6">7-page printable age-by-age wake window chart + daily nap and feeding tracker for tired parents.</p>
+          </div>
+          <a href="https://payhip.com/omarbn" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center rounded-full bg-black text-white py-2.5 text-sm font-medium hover:bg-[#9a7b1c] transition-colors">Get Bundle — $7 ↗</a>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="glass-light rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs uppercase tracking-wider text-black/50">AI Prompt Pack</span>
+              <span class="logo-font text-lg font-medium">$5</span>
+            </div>
+            <h3 class="logo-font text-xl mb-2">100 High-Leverage AI Business Prompts</h3>
+            <p class="text-sm text-black/70 mb-6">Structured prompts for marketing copy, spreadsheet automation, SEO outlines, and product validation.</p>
+          </div>
+          <a href="https://payhip.com/omarbn" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center rounded-full bg-black text-white py-2.5 text-sm font-medium hover:bg-[#9a7b1c] transition-colors">Explore Store — $5 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section id="gigs" class="relative z-20 bg-[#0a0a0c] text-white px-5 sm:px-8 md:px-12 py-20 border-t border-white/10">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="logo-font text-3xl sm:text-5xl tracking-tight mb-5">Need a fast website or spreadsheet fix?</h2>
+      <p class="max-w-xl mx-auto text-white/70 mb-8 text-sm sm:text-base">Direct communication, clean source code, and fast delivery. Message me your requirements or order directly through Fiverr.</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="https://www.fiverr.com/omarbn570" target="_blank" rel="noopener" class="inline-flex items-center rounded-full bg-white text-black px-6 py-3 text-sm font-medium hover:bg-[#f3d474] transition-colors">Open Fiverr Profile ↗</a>
+        <a href="mailto:bnomar798@gmail.com" class="inline-flex items-center rounded-full border border-white/25 text-white px-6 py-3 text-sm hover:bg-white/10 transition-colors">Email: bnomar798@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative z-20 bg-[#0a0a0c] text-white/60 border-t border-white/10 px-5 sm:px-8 md:px-12 py-8 text-xs sm:text-sm">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span>© 2026 Omar Benlaouer — Algeria. Hand-coded with precision.</span>
+      <div class="flex flex-wrap gap-6">
+        <a href="mailto:bnomar798@gmail.com" class="hover:text-white transition-colors">Email</a>
+        <a href="https://github.com/bnomar798-arch" target="_blank" rel="noopener" class="hover:text-white transition-colors">GitHub</a>
+        <a href="https://www.fiverr.com/omarbn570" target="_blank" rel="noopener" class="hover:text-white transition-colors">Fiverr</a>
+        <a href="https://layli-babysleep.netlify.app/" target="_blank" rel="noopener" class="hover:text-white transition-colors">Layli</a>
+        <a href="https://crino.dpdns.org/" target="_blank" rel="noopener" class="hover:text-white transition-colors">Crino</a>
+      </div>
+    </div>
   </footer>
 
   <script>
     // ---------- TYPEWRITER ----------
     (function () {
-      const text = "Glad you stopped in. I build fast websites, Chrome extensions, and dashboards that actually work. Now, what are we building?";
+      const text = "Glad you stopped in. I build fast websites, mobile apps, Chrome extensions, and dashboards that actually work. What are we building?";
       const el = document.getElementById('typewriter');
-      const speed = 38, startDelay = 600;
+      const speed = 32, startDelay = 450;
       let i = 0;
       setTimeout(function () {
         const timer = setInterval(function () {
@@ -152,7 +401,7 @@
           el.textContent = text.slice(0, i);
           if (i < text.length) {
             const cursor = document.createElement('span');
-            cursor.className = 'cursor-blink inline-block w-[2px] h-[1.1em] bg-black align-middle ml-[2px]';
+            cursor.className = 'cursor-blink inline-block w-[2px] h-[1.05em] bg-[#f3d474] align-middle ml-[3px]';
             el.appendChild(cursor);
           } else {
             clearInterval(timer);
@@ -161,10 +410,10 @@
       }, startDelay);
     })();
 
-    // ---------- PILLS REVEAL (independent of typewriter) ----------
+    // ---------- PILLS REVEAL ----------
     setTimeout(function () {
       document.getElementById('pills').classList.add('is-visible');
-    }, 400);
+    }, 350);
 
     // ---------- MOBILE MENU ----------
     (function () {
@@ -192,20 +441,41 @@
     // ---------- COPY EMAIL ----------
     document.getElementById('copy-email').addEventListener('click', function () {
       const email = 'bnomar798@gmail.com';
+      const label = document.getElementById('copy-label');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(email).then(function () {
-          const b = document.getElementById('copy-email');
-          const old = b.innerHTML;
-          b.childNodes[0].textContent = 'Copied: ';
-          setTimeout(function () { b.innerHTML = old; }, 1400);
+          label.textContent = 'Copied to clipboard!';
+          setTimeout(function () { label.textContent = email; }, 1600);
         }).catch(function () {});
       }
     });
 
-    // ---------- MOUSE-SCRUB VIDEO ----------
+    // ---------- INTERACTIVE WAKE WINDOW CALCULATOR ----------
+    (function () {
+      const data = {
+        '0-1': { window: '45 – 60 min', naps: '5 – 6 Naps', total: '6 – 8 hrs', tip: 'Newborns tire very quickly; start soothing at 40 minutes.' },
+        '1-2': { window: '60 – 90 min', naps: '4 – 5 Naps', total: '5 – 6 hrs', tip: 'Keep wake periods brief and watch for red eyebrows or yawning.' },
+        '3-4': { window: '75 – 120 min', naps: '4 Naps', total: '3.5 – 4.5 hrs', tip: 'Watch for sleepy cues around 75 minutes to avoid cortisol spikes.' },
+        '5-7': { window: '2 – 3 hrs', naps: '3 Naps', total: '3 – 3.5 hrs', tip: 'Shortest wake window is usually first thing in the morning.' },
+        '8-10': { window: '2.5 – 3.5 hrs', naps: '2 Naps', total: '2.5 – 3 hrs', tip: 'Most babies transition cleanly to a 2-nap rhythm here.' },
+        '11-14': { window: '3 – 4 hrs', naps: '2 Naps', total: '2 – 2.5 hrs', tip: 'Keep the morning nap capped if bedtime starts pushing late.' },
+        '15-24': { window: '4.5 – 6 hrs', naps: '1 Nap', total: '1.5 – 2.5 hrs', tip: 'A single midday nap works best after 15–18 months.' }
+      };
+      const sel = document.getElementById('baby-age');
+      sel.addEventListener('change', function () {
+        const item = data[sel.value];
+        if (!item) return;
+        document.getElementById('res-window').textContent = item.window;
+        document.getElementById('res-naps').textContent = item.naps;
+        document.getElementById('res-total').textContent = item.total;
+        document.getElementById('res-tip').textContent = item.tip;
+      });
+    })();
+
+    // ---------- MOUSE & TOUCH SCRUB 3D VIDEO ----------
     (function () {
       const video = document.getElementById('hero-video');
-      const SENSITIVITY = 0.8;
+      const SENSITIVITY = 0.85;
       let prevX = null, targetTime = 0, seeking = false;
 
       video.addEventListener('loadedmetadata', function () {
@@ -220,8 +490,7 @@
         try { video.currentTime = targetTime; } catch (e) { seeking = false; }
       }
 
-      window.addEventListener('mousemove', function (e) {
-        const x = e.clientX;
+      function handleMove(x) {
         if (prevX !== null && isFinite(video.duration) && video.duration > 0) {
           const delta = x - prevX;
           targetTime -= (delta / window.innerWidth) * SENSITIVITY * video.duration;
@@ -229,7 +498,12 @@
           if (!seeking) doSeek();
         }
         prevX = x;
-      });
+      }
+
+      window.addEventListener('mousemove', function (e) { handleMove(e.clientX); });
+      window.addEventListener('touchmove', function (e) {
+        if (e.touches && e.touches[0]) handleMove(e.touches[0].clientX);
+      }, { passive: true });
 
       video.addEventListener('seeked', function () {
         seeking = false;
