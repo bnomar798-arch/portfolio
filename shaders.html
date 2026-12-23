@@ -109,5 +109,32 @@ var SMART_MAKEUP = "";
   for (var j = 0; j < det.length; j++) det[j].setAttribute("href", target);
 })();
 </script>
+
+<script>
+var SMART_SHADERS = { makeup: "", complementary: "", sildur: "", vanillaplus: "", bsl: "" };
+var SHADER_MODRINTH = {
+  makeup: "https://modrinth.com/shader/makeup-ultra-fast-shaders",
+  complementary: "https://modrinth.com/shader/complementary-reimagined",
+  sildur: "https://modrinth.com/shader/sildurs-vibrant-shaders",
+  vanillaplus: "https://modrinth.com/shader/vanilla-plus-shader",
+  bsl: "https://modrinth.com/shader/bsl-shaders"
+};
+var SLUG_TO_KEY = { "complementary-reimagined": "complementary", "sildurs-vibrant-shaders": "sildur", "vanilla-plus-shader": "vanillaplus", "bsl-shaders": "bsl", "makeup-ultra-fast-shaders": "makeup" };
+function shaderRoute(key) { return SMART_SHADERS[key] || SHADER_MODRINTH[key]; }
+(function () {
+  var links = document.querySelectorAll('a[href*="modrinth.com/shader/"]');
+  for (var i = 0; i < links.length; i++) {
+    var href = links[i].getAttribute("href") || "";
+    for (var slug in SLUG_TO_KEY) {
+      if (href.indexOf("/" + slug) > -1) { links[i].setAttribute("href", shaderRoute(SLUG_TO_KEY[slug])); break; }
+    }
+  }
+  if (typeof FILES !== "undefined") {
+    FILES.forEach(function (f) { f.u = shaderRoute("makeup"); });
+  }
+  var resLinks = document.querySelectorAll('#res-makeup a.dlbtn');
+  for (var j = 0; j < resLinks.length; j++) resLinks[j].setAttribute("href", shaderRoute("makeup"));
+})();
+</script>
 </body>
 </html>
