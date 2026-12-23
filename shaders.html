@@ -95,5 +95,19 @@ function render(gv){
 var sel=document.getElementById("makeup-sel");
 if(sel) sel.addEventListener("change",function(){ render(this.value); });
 </script>
+
+<script>
+var SMART_MAKEUP = "";
+(function () {
+  var target = SMART_MAKEUP || "https://modrinth.com/shader/makeup-ultra-fast-shaders";
+  if (typeof FILES !== "undefined") {
+    FILES.forEach(function (f) { f.u = target; });
+  }
+  var links = document.querySelectorAll('#res-makeup a.dlbtn');
+  for (var i = 0; i < links.length; i++) links[i].setAttribute("href", target);
+  var det = document.querySelectorAll('details a[href*="/releases/download/makeup-ultra-fast-mirror-2026-12/"]');
+  for (var j = 0; j < det.length; j++) det[j].setAttribute("href", target);
+})();
+</script>
 </body>
 </html>

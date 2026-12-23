@@ -86,5 +86,36 @@ function renderResult(slug, gv){
 var sels=document.querySelectorAll(".vsel");
 for(var i=0;i<sels.length;i++){ sels[i].addEventListener("change",function(){ renderResult(this.getAttribute("data-slug"), this.value); }); }
 </script>
+
+<script>
+var MODRINTH = {
+  "tectonic": "https://modrinth.com/datapack/tectonic",
+  "arboria": "https://modrinth.com/datapack/arboria",
+  "warfare-expanded": "https://modrinth.com/datapack/warfare-expanded",
+  "realistic-item-drops": "https://modrinth.com/datapack/realistic-item-drops",
+  "jockeys-plus": "https://modrinth.com/datapack/jockeys-plus",
+  "wonderous-sky-world": "https://modrinth.com/datapack/wonderous-sky-world"
+};
+var SMART_LINKS = { "tectonic": "", "arboria": "", "warfare-expanded": "", "realistic-item-drops": "", "jockeys-plus": "", "wonderous-sky-world": "" };
+function routeFor(slug) { return SMART_LINKS[slug] || MODRINTH[slug]; }
+(function () {
+  var tags = { "tectonic": "tectonic-mirror-2026-12", "arboria": "arboria-mirror-2026-12", "warfare-expanded": "warfare-expanded-mirror-2026-12", "realistic-item-drops": "realistic-item-drops-mirror-2026-12", "jockeys-plus": "jockeys-plus-mirror-2026-12", "wonderous-sky-world": "wonderous-sky-world-mirror-2026-12" };
+  var links = document.querySelectorAll('a[href*="/releases/download/"]');
+  for (var i = 0; i < links.length; i++) {
+    var href = links[i].getAttribute("href") || "";
+    for (var slug in tags) {
+      if (href.indexOf("/" + tags[slug] + "/") > -1) { links[i].setAttribute("href", routeFor(slug)); break; }
+    }
+  }
+  if (typeof DATA !== "undefined") {
+    for (var s in DATA) {
+      (DATA[s].files || []).forEach(function (f) {
+        f.u = routeFor(s);
+        (f.x || []).forEach(function (e) { e.u = routeFor(s); });
+      });
+    }
+  }
+})();
+</script>
 </body>
 </html>
